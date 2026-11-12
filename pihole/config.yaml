@@ -1,0 +1,51 @@
+name: Pi-hole
+version: "2026.11.0"
+slug: pihole
+description: Netzwerkweiter Werbe- und Tracking-Blocker (offizielles Pi-hole Docker-Image)
+url: https://github.com/Jannik44/ha-pihole
+arch:
+  - amd64
+  - aarch64
+  - armv7
+startup: system
+boot: auto
+init: false
+host_network: true
+privileged:
+  - NET_ADMIN
+  - SYS_NICE
+  - SYS_TIME
+map:
+  - type: addon_config
+    read_only: false
+    path: /etc/pihole
+webui: "http://[HOST]:[PORT:81]/admin/"
+ports:
+  53/tcp: 53
+  53/udp: 53
+  81/tcp: 81
+ports_description:
+  53/tcp: DNS (TCP)
+  53/udp: DNS (UDP)
+  81/tcp: Pi-hole Weboberfläche
+backup_exclude:
+  - "*.db-wal"
+  - "*.db-shm"
+options:
+  password: ""
+  web_port: 81
+  upstream_dns:
+    - 1.1.1.1
+    - 1.0.0.1
+  listening_mode: all
+  env_vars: []
+schema:
+  password: password?
+  web_port: port
+  timezone: str?
+  upstream_dns:
+    - str
+  listening_mode: list(all|local|single|bind)
+  env_vars:
+    - name: match(^FTLCONF_[A-Za-z0-9_]+$)
+      value: str

@@ -1,0 +1,39 @@
+name: Update Pi-hole
+
+on:
+  schedule:
+    - cron: "17 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Find latest Pi-hole release
+        id: latest
+        run: |
+          latest=$(curl -fsSL "https://hub.docker.com/v2/repositories/pihole/pihole/tags?page_size=100&ordering=last_updated" \
+            | jq -r '.results[].name' | grep -E '^[0-9]{4}\.[0-9]{2}\.[0-9]+$' | sort -V | tail -n1)
+          current=$(grep -E '^version:' pihole/config.yaml | sed -E 's/version: *"?([^"]+)"?/\1/')
+          echo "latest=$latest"   >> "$GITHUB_OUTPUT"
+          echo "current=$current" >> "$GITHUB_OUTPUT"
+          echo "Current: $current – Latest: $latest"
+
+      - name: Bump version
+        if: steps.latest.outputs.latest != '' && steps.latest.outputs.latest != steps.latest.outputs.current
+        env:
+          NEW: ${{ steps.latest.outputs.latest }}
+          OLD: ${{ steps.latest.outputs.current }}
+        run: |
+          sed -i "s|^version: .*|version: \"$NEW\"|" pihole/config.yaml
+          sed -i "s|pihole/pihole:$OLD|pihole/pihole:$NEW|g" pihole/build.yaml pihole/Dockerfile
+          { echo "## $NEW"; echo; echo "- Update auf Pi-hole [$NEW](https://github.com/pi-hole/docker-pi-hole/releases/tag/$NEW)"; echo; cat pihole/CHANGELOG.md; } > /tmp/cl && mv /tmp/cl pihole/CHANGELOG.md
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Update Pi-hole to $NEW"
+          git push

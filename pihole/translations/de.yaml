@@ -1,0 +1,23 @@
+configuration:
+  password:
+    name: Web-Passwort
+    description: Passwort für die Pi-hole Weboberfläche. Leer lassen, um ein zufälliges Passwort zu erzeugen (steht dann im Log).
+  web_port:
+    name: Web-Port
+    description: Port der Pi-hole Weboberfläche (Standard 81, da Port 80 oft belegt ist).
+  timezone:
+    name: Zeitzone
+    description: z. B. Europe/Berlin. Leer lassen, um die Zeitzone von Home Assistant zu verwenden.
+  upstream_dns:
+    name: Upstream-DNS-Server
+    description: DNS-Server, an die Pi-hole Anfragen weiterleitet (z. B. 1.1.1.1 oder 9.9.9.9#53).
+  listening_mode:
+    name: DNS-Listening-Modus
+    description: "all = alle Interfaces, local = nur lokale Netze, single = ein Interface, bind = gebunden."
+  env_vars:
+    name: Zusätzliche Einstellungen
+    description: Beliebige FTLCONF_* Variablen, z. B. FTLCONF_dns_dnssec = true.
+network:
+  53/tcp: DNS (TCP)
+  53/udp: DNS (UDP)
+  81/tcp: Pi-hole Weboberfläche
