@@ -104,4 +104,6 @@ und Changelog. Manuell auslösbar über **Actions → Update Pi-hole → Run wor
 
 ## 📜 Lizenz
 
-Add-on-Code: MIT. Pi-hole selbst steht unter der [EUPL](https://github.com/pi-hole/pi-hole/blob/master/LICENSE).
+Add-on-Code: [PolyForm Noncommercial 1.0.0](LICENSE) – private und andere nicht-kommerzielle Nutzung ist frei. Kommerzielle Nutzung (z. B. Verkauf oder Einsatz in einem kommerziellen Produkt oder Dienst) nur mit meiner schriftlichen Erlaubnis – bitte per [Issue](https://github.com/Jannik44/ha-pihole/issues) anfragen.
+
+Pi-hole selbst steht weiterhin unter der [EUPL](https://github.com/pi-hole/pi-hole/blob/master/LICENSE).
